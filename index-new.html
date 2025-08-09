@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hand & Spoon Ice Cream - Premium artisanal ice cream in Redondo Beach, CA">
+    <title>Hand & Spoon | Artisanal Ice Cream</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSGCZSPPMZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GSGCZSPPMZ');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles-professional.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index.html" class="logo">
+                    <img src="images/logo.jpg" alt="Hand & Spoon Logo" class="logo-img">
+                    <span>Hand & Spoon</span>
+                </a>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#flavors" class="nav-link">Flavors</a></li>
+                    <li><a href="menu-professional.html" class="nav-link">Full Menu</a></li>
+                    <li><a href="#location" class="nav-link">Visit Us</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Artisanal Ice Cream <br>Made with Love</h1>
+            <p>Handcrafted premium flavors using locally-sourced ingredients</p>
+            <div class="hero-buttons">
+                <a href="#flavors" class="btn btn-primary">Explore Flavors</a>
+                <a href="#location" class="btn btn-outline" id="get-directions">Visit Us</a>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Story</h2>
+                <div class="divider"></div>
+                <p>Crafting moments of joy since 2018</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="images/photo.jpg" alt="Hand & Spoon Ice Cream Shop">
+                </div>
+                <div class="about-text">
+                    <h3>Passion for Quality</h3>
+                    <p>At Hand & Spoon, we believe that ice cream should be an experience. Our journey began with a simple mission: to create the most delicious, high-quality ice cream using only the finest ingredients.</p>
+                    <p>Every flavor is carefully crafted in small batches to ensure the perfect texture and taste. We source our ingredients locally whenever possible, supporting our community while delivering exceptional quality.</p>
+                    <p>From classic favorites to innovative creations, our diverse menu offers something for everyone. We invite you to visit our shop in Redondo Beach and discover your new favorite flavor.</p>
+                    <a href="#flavors" class="btn btn-secondary">Discover Our Flavors</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Flavors Section -->
+    <section id="flavors" class="flavors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Flavors</h2>
+                <div class="divider"></div>
+                <p>Handcrafted with premium ingredients</p>
+            </div>
+            <div class="flavor-grid">
+                <div class="flavor-card">
+                    <div class="flavor-image">
+                        <img src="images/mint.jpg" alt="Mint Chocolate Chip">
+                    </div>
+                    <div class="flavor-details">
+                        <h3>Mint Chocolate Chip</h3>
+                        <p>Fresh mint infused cream with premium dark chocolate chips</p>
+                        <span class="flavor-tag">Bestseller</span>
+                    </div>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-image">
+                        <img src="images/coffee.jpg" alt="Kona Coffee">
+                    </div>
+                    <div class="flavor-details">
+                        <h3>Kona Coffee</h3>
+                        <p>Rich coffee ice cream made with authentic Hawaiian Kona beans</p>
+                        <span class="flavor-tag">Customer Favorite</span>
+                    </div>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-image">
+                        <img src="images/strawberry.jpg" alt="Strawberry Swirl">
+                    </div>
+                    <div class="flavor-details">
+                        <h3>Strawberry Swirl</h3>
+                        <p>Creamy vanilla base with fresh strawberry puree swirls</p>
+                        <span class="flavor-tag">Seasonal</span>
+                    </div>
+                </div>
+                <div class="flavor-card">
+                    <div class="flavor-image">
+                        <img src="images/pbsmores.jpg" alt="Peanut Butter S'mores">
+                    </div>
+                    <div class="flavor-details">
+                        <h3>Peanut Butter S'mores</h3>
+                        <p>Peanut butter ice cream with marshmallow swirl and graham cracker pieces</p>
+                        <span class="flavor-tag">New</span>
+                    </div>
+                </div>
+            </div>
+            <div class="center-button">
+                <a href="menu-professional.html" class="btn btn-primary">View Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <div class="divider"></div>
+                <p>The sweet taste of satisfaction</p>
+            </div>
+            <div class="testimonial-slider" id="testimonialSlider">
+                <div class="testimonial-slide active">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p>"The best ice cream I've ever had! Their Mint Chocolate Chip is absolutely divine. The shop has such a welcoming atmosphere too!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Sarah M.</p>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p>"Hand & Spoon has become our family's weekend tradition. The flavors are unique and the quality is consistently excellent. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Michael T.</p>
+                    </div>
+                </div>
+                <div class="testimonial-slide">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p>"I'm obsessed with their Salted Caramel! The staff is always friendly and the shop is so clean and inviting. A must-visit in Redondo Beach!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>Jessica L.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <div class="slider-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location">
+        <div class="container">
+            <div class="section-header">
+                <h2>Visit Our Shop</h2>
+                <div class="divider"></div>
+                <p>We'd love to serve you in person</p>
+            </div>
+            <div class="location-content">
+                <div class="location-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Address</h3>
+                        <p>320 Avenue I<br>Redondo Beach, CA 90277</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Hours</h3>
+                        <p>Monday - Thursday: 12PM - 9PM<br>
+                           Friday - Sunday: 11AM - 10PM</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Contact</h3>
+                        <p>Phone: (310) 555-1234<br>
+                           Email: hello@handandspoon.com</p>
+                    </div>
+                    <a href="#" class="btn btn-primary" id="directions-btn">Get Directions</a>
+                </div>
+                <div class="location-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3316.2834889171223!2d-118.38761492392766!3d33.81815237322432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2b3c3b9b4b4b7%3A0x5c2b7b8aa4a2b2a2!2s320%20Avenue%20I%2C%20Redondo%20Beach%2C%20CA%2090277!5e0!3m2!1sen!2sus!4v1628556788123!5m2!1sen!2sus" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get in Touch</h2>
+                <div class="divider"></div>
+                <p>We'd love to hear from you</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Connect With Us</h3>
+                    <p>Have questions, suggestions, or just want to say hello? We'd love to hear from you! Fill out the form or reach out to us directly.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-yelp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Summary Widget (floating) -->
+    <div id="orderWidget" class="order-widget" style="display: none;">
+        <div class="order-widget-header">
+            <h4>🍦 Your Order</h4>
+            <button class="order-widget-close" onclick="toggleOrderWidget()">&times;</button>
+        </div>
+        <div class="order-widget-content" id="orderContent">
+            <!-- Order items will be populated here -->
+        </div>
+        <div class="order-widget-footer">
+            <button class="btn btn-primary" onclick="clearOrder()">Clear Order</button>
+        </div>
+    </div>
+
+    <!-- Order Toggle Button -->
+    <button id="orderToggle" class="order-toggle" onclick="toggleOrderWidget()" style="display: none;">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="order-count" id="orderCount">0</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="Hand & Spoon Logo">
+                    <h3>Hand & Spoon</h3>
+                    <p>Artisanal Ice Cream</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#flavors">Flavors</a></li>
+                        <li><a href="menu-professional.html">Full Menu</a></li>
+                        <li><a href="#location">Location</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 320 Avenue I, Redondo Beach, CA 90277</p>
+                    <p><i class="fas fa-phone"></i> (310) 555-1234</p>
+                    <p><i class="fas fa-envelope"></i> hello@handandspoon.com</p>
+                </div>
+                <div class="footer-hours">
+                    <h4>Hours</h4>
+                    <p>Monday - Thursday: 12PM - 9PM</p>
+                    <p>Friday - Sunday: 11AM - 10PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hand & Spoon Ice Cream. All Rights Reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-yelp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/script-professional.js"></script>
+    
+    <style>
+        /* Order Widget Styles */
+        .order-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 320px;
+            max-height: 400px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            overflow: hidden;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .order-widget.active {
+            transform: translateY(0);
+        }
+        
+        .order-widget-header {
+            background: linear-gradient(135deg, #e91e63, #ad1457);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .order-widget-header h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        
+        .order-widget-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s ease;
+        }
+        
+        .order-widget-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .order-widget-content {
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-item-name {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .order-item-size {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .order-widget-footer {
+            padding: 1rem;
+            border-top: 1px solid #f0f0f0;
+            background: #f8f9fa;
+        }
+        
+        .order-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #e91e63, #ad1457);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(233, 30, 99, 0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .order-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(233, 30, 99, 0.6);
+        }
+        
+        .order-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #fbbf24;
+            color: #333;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .empty-order {
+            text-align: center;
+            color: #666;
+            padding: 2rem 1rem;
+        }
+        
+        .empty-order i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .order-widget {
+                width: calc(100vw - 40px);
+                right: 20px;
+            }
+        }
+    </style>
+    
+    <script>
+        // Order Management System
+        document.addEventListener('DOMContentLoaded', () => {
+            updateOrderWidget();
+            
+            // Check for order updates every 2 seconds
+            setInterval(updateOrderWidget, 2000);
+        });
+        
+        function updateOrderWidget() {
+            const order = JSON.parse(localStorage.getItem('iceCreamOrder') || '[]');
+            const orderCount = document.getElementById('orderCount');
+            const orderToggle = document.getElementById('orderToggle');
+            const orderContent = document.getElementById('orderContent');
+            
+            if (order.length > 0) {
+                orderCount.textContent = order.length;
+                orderToggle.style.display = 'flex';
+                
+                // Update order content
+                if (order.length === 0) {
+                    orderContent.innerHTML = `
+                        <div class="empty-order">
+                            <i class="fas fa-ice-cream"></i>
+                            <p>Your order is empty</p>
+                            <p><a href="menu-professional.html">Browse our flavors</a></p>
+                        </div>
+                    `;
+                } else {
+                    orderContent.innerHTML = order.map((item, index) => `
+                        <div class="order-item">
+                            <div>
+                                <div class="order-item-name">${item.flavor}</div>
+                                <div class="order-item-size">${item.size} scoop</div>
+                            </div>
+                            <button onclick="removeFromOrder(${index})" style="background: none; border: none; color: #e91e63; cursor: pointer; font-size: 1.2rem;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            } else {
+                orderToggle.style.display = 'none';
+                document.getElementById('orderWidget').classList.remove('active');
+            }
+        }
+        
+        function toggleOrderWidget() {
+            const widget = document.getElementById('orderWidget');
+            widget.classList.toggle('active');
+        }
+        
+        function removeFromOrder(index) {
+            let order = JSON.parse(localStorage.getItem('iceCreamOrder') || '[]');
+            order.splice(index, 1);
+            localStorage.setItem('iceCreamOrder', JSON.stringify(order));
+            updateOrderWidget();
+        }
+        
+        function clearOrder() {
+            localStorage.removeItem('iceCreamOrder');
+            updateOrderWidget();
+            document.getElementById('orderWidget').classList.remove('active');
+        }
+        
+        // Close widget when clicking outside
+        document.addEventListener('click', (e) => {
+            const widget = document.getElementById('orderWidget');
+            const toggle = document.getElementById('orderToggle');
+            
+            if (!widget.contains(e.target) && !toggle.contains(e.target)) {
+                widget.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

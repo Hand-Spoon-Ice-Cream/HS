@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hand & Spoon Ice Cream - Explore our delicious menu of artisanal ice cream flavors">
+    <title>Menu | Hand & Spoon Ice Cream</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSGCZSPPMZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GSGCZSPPMZ');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles-professional.css">
+    <style>
+        /* Additional Menu Page Styles */
+        .menu-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/background.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-white);
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(255, 61, 127, 0.6) 0%, 
+                rgba(123, 44, 191, 0.6) 100%
+            );
+            z-index: 1;
+        }
+        
+        .menu-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background-image: 
+                radial-gradient(circle at 10% 0, var(--accent1) 20px, transparent 20px),
+                radial-gradient(circle at 30% 0, var(--accent2) 25px, transparent 25px),
+                radial-gradient(circle at 50% 0, var(--primary-light) 30px, transparent 30px),
+                radial-gradient(circle at 70% 0, var(--accent3) 25px, transparent 25px),
+                radial-gradient(circle at 90% 0, var(--accent4) 20px, transparent 20px);
+            z-index: 2;
+        }
+        
+        .menu-hero-content {
+            max-width: 800px;
+            padding: 0 var(--spacing-lg);
+            position: relative;
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-xl);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            animation: heroContentAppear 1s cubic-bezier(0.26, 0.53, 0.74, 1.48);
+        }
+        
+        .menu-hero h1 {
+            font-size: var(--font-xxxl);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-white);
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: heroTextGlow 2s ease-in-out infinite alternate;
+            letter-spacing: 2px;
+        }
+        
+        .menu-hero p {
+            font-size: var(--font-lg);
+            color: var(--text-white);
+            margin-bottom: 0;
+            position: relative;
+        }
+        
+        .menu-hero p::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--text-white), transparent);
+        }
+        
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin: var(--spacing-xl) 0;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .category-btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background-color: var(--text-white);
+            color: var(--secondary);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .category-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary) 0%, var(--secondary) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .category-btn:hover::before,
+        .category-btn.active::before {
+            opacity: 1;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            color: var(--text-white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xxl);
+        }
+        
+        .menu-item {
+            background-color: var(--text-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .menu-item-image {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+        
+        .menu-item-details {
+            padding: var(--spacing-lg);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item-name {
+            font-size: var(--font-lg);
+            color: var(--secondary);
+            margin-bottom: var(--spacing-sm);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .menu-item-description {
+            color: var(--text-medium);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-sm);
+            flex-grow: 1;
+        }
+        
+        .menu-item-tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+        
+        .menu-tag {
+            font-size: var(--font-xs);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            background-color: var(--accent);
+            color: var(--secondary);
+        }
+        
+        .menu-tag.bestseller {
+            background-color: var(--primary-light);
+            color: var(--text-white);
+        }
+        
+        .menu-tag.new {
+            background-color: var(--success);
+            color: var(--text-white);
+        }
+        
+        .menu-tag.seasonal {
+            background-color: var(--info);
+            color: var(--text-white);
+        }
+        
+        .menu-tag.vegan {
+            background-color: var(--secondary-light);
+            color: var(--text-white);
+        }
+        
+        .back-to-home {
+            display: inline-block;
+            margin-bottom: var(--spacing-xl);
+            color: var(--primary);
+            font-weight: 500;
+            transition: color var(--transition-normal);
+        }
+        
+        .back-to-home i {
+            margin-right: var(--spacing-xs);
+        }
+        
+        .back-to-home:hover {
+            color: var(--primary-dark);
+        }
+        
+        @media (max-width: 768px) {
+            .menu-hero h1 {
+                font-size: var(--font-xxl);
+            }
+            
+            .menu-hero p {
+                font-size: var(--font-md);
+            }
+            
+            .menu-categories {
+                gap: var(--spacing-sm);
+            }
+            
+            .category-btn {
+                font-size: var(--font-sm);
+                padding: var(--spacing-xs) var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index-new.html" class="logo">
+                    <img src="images/logo.jpg" alt="Hand & Spoon Logo" class="logo-img">
+                    <span>Hand & Spoon</span>
+                </a>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index-new.html#home" class="nav-link">Home</a></li>
+                    <li><a href="index-new.html#about" class="nav-link">About</a></li>
+                    <li><a href="index-new.html#flavors" class="nav-link">Flavors</a></li>
+                    <li><a href="menu-new.html" class="nav-link active">Full Menu</a></li>
+                    <li><a href="index-new.html#location" class="nav-link">Visit Us</a></li>
+                    <li><a href="index-new.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Hero Section -->
+    <section class="menu-hero">
+        <div class="menu-hero-content">
+            <h1>Our Ice Cream Menu</h1>
+            <p>Explore our handcrafted flavors made with premium ingredients</p>
+        </div>
+    </section>
+
+    <!-- Menu Content -->
+    <section class="menu-content">
+        <div class="container">
+            <a href="index-new.html" class="back-to-home">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All Flavors</button>
+                <button class="category-btn" data-category="classic">Classic</button>
+                <button class="category-btn" data-category="chocolate">Chocolate</button>
+                <button class="category-btn" data-category="fruit">Fruit</button>
+                <button class="category-btn" data-category="specialty">Specialty</button>
+                <button class="category-btn" data-category="vegan">Vegan Options</button>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Coconut Pineapple -->
+                <div class="menu-item" data-categories="fruit,specialty">
+                    <div class="menu-item-image">
+                        <img src="images/coconut.jpg" alt="Coconut Pineapple Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Coconut Pineapple</h3>
+                        <p class="menu-item-description">Creamy coconut ice cream with chunks of sweet pineapple for a tropical flavor experience.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Tropical</span>
+                            <span class="menu-tag vegan">Vegan</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blue Bubblegum -->
+                <div class="menu-item" data-categories="specialty">
+                    <div class="menu-item-image">
+                        <img src="images/bluegum.jpg" alt="Blue Bubblegum Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Blue Bubblegum</h3>
+                        <p class="menu-item-description">Fun blue ice cream with the nostalgic flavor of bubblegum. A favorite among kids!</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Kid's Favorite</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kona Coffee -->
+                <div class="menu-item" data-categories="classic,specialty">
+                    <div class="menu-item-image">
+                        <img src="images/coffee.jpg" alt="Kona Coffee Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Kona Coffee</h3>
+                        <p class="menu-item-description">Rich coffee ice cream made with authentic Hawaiian Kona beans for the perfect coffee flavor.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mint Chocolate Chip -->
+                <div class="menu-item" data-categories="classic,chocolate">
+                    <div class="menu-item-image">
+                        <img src="images/mint.jpg" alt="Mint Chocolate Chip Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Mint Chocolate Chip</h3>
+                        <p class="menu-item-description">Fresh mint infused cream with premium dark chocolate chips. A refreshing classic.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Strawberry Swirl -->
+                <div class="menu-item" data-categories="classic,fruit">
+                    <div class="menu-item-image">
+                        <img src="images/strawberry.jpg" alt="Strawberry Swirl Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Strawberry Swirl</h3>
+                        <p class="menu-item-description">Creamy vanilla base with fresh strawberry puree swirls. Made with locally sourced berries.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag seasonal">Seasonal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chocolate -->
+                <div class="menu-item" data-categories="classic,chocolate">
+                    <div class="menu-item-image">
+                        <img src="images/chocolate.jpg" alt="Chocolate Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Chocolate</h3>
+                        <p class="menu-item-description">Rich and creamy chocolate ice cream made with premium Belgian chocolate.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Classic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rainbow Sherbet -->
+                <div class="menu-item" data-categories="fruit">
+                    <div class="menu-item-image">
+                        <img src="images/rainbow.jpg" alt="Rainbow Sherbet">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Rainbow Sherbet</h3>
+                        <p class="menu-item-description">A colorful blend of lime, orange, and raspberry sherbet. Refreshing and fruity.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Refreshing</span>
+                            <span class="menu-tag vegan">Vegan</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Peanut Butter S'mores -->
+                <div class="menu-item" data-categories="specialty,chocolate">
+                    <div class="menu-item-image">
+                        <img src="images/pbsmores.jpg" alt="Peanut Butter S'mores Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Peanut Butter S'mores</h3>
+                        <p class="menu-item-description">Peanut butter ice cream with marshmallow swirl and graham cracker pieces. A campfire favorite!</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag new">New</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gingerbread Man -->
+                <div class="menu-item" data-categories="specialty">
+                    <div class="menu-item-image">
+                        <img src="images/gingerbread.jpg" alt="Gingerbread Man Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Gingerbread Man</h3>
+                        <p class="menu-item-description">Spiced gingerbread flavored ice cream with cookie pieces. Perfect for the holiday season.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag seasonal">Seasonal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Coffee & Cookies -->
+                <div class="menu-item" data-categories="specialty,chocolate">
+                    <div class="menu-item-image">
+                        <img src="images/coffeecookies.jpg" alt="Coffee & Cookies Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Coffee & Cookies</h3>
+                        <p class="menu-item-description">Coffee ice cream loaded with chocolate cookie pieces. A perfect afternoon treat.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lavender + Honey -->
+                <div class="menu-item" data-categories="specialty">
+                    <div class="menu-item-image">
+                        <img src="images/lavender.jpg" alt="Lavender + Honey Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Lavender + Honey</h3>
+                        <p class="menu-item-description">Delicate lavender-infused ice cream sweetened with local honey. Sophisticated and floral.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Artisanal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pistachio Nut -->
+                <div class="menu-item" data-categories="classic">
+                    <div class="menu-item-image">
+                        <img src="images/pistachio.jpg" alt="Pistachio Nut Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Pistachio Nut</h3>
+                        <p class="menu-item-description">Creamy pistachio ice cream with roasted pistachio pieces. A sophisticated classic.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Classic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Maui Waui -->
+                <div class="menu-item" data-categories="fruit,specialty">
+                    <div class="menu-item-image">
+                        <img src="images/maui.jpg" alt="Maui Waui Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Maui Waui</h3>
+                        <p class="menu-item-description">Tropical fruit blend with mango, pineapple, and passion fruit. A taste of Hawaii.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Tropical</span>
+                            <span class="menu-tag vegan">Vegan</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Salted Caramel -->
+                <div class="menu-item" data-categories="classic">
+                    <div class="menu-item-image">
+                        <img src="images/caramel.jpg" alt="Salted Caramel Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Salted Caramel</h3>
+                        <p class="menu-item-description">Sweet caramel ice cream with a hint of sea salt. The perfect balance of sweet and salty.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Black Cherry -->
+                <div class="menu-item" data-categories="fruit">
+                    <div class="menu-item-image">
+                        <img src="images/cherry.png" alt="Black Cherry Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Black Cherry</h3>
+                        <p class="menu-item-description">Creamy ice cream with chunks of black cherries. A timeless fruit favorite.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag">Classic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Waffle Cone Swirl -->
+                <div class="menu-item" data-categories="specialty">
+                    <div class="menu-item-image">
+                        <img src="images/coneswirl.jpg" alt="Waffle Cone Swirl Ice Cream">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Waffle Cone Swirl</h3>
+                        <p class="menu-item-description">Vanilla ice cream with caramel swirls and waffle cone pieces. Like a cone in every bite!</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag new">New</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="Hand & Spoon Logo">
+                    <h3>Hand & Spoon</h3>
+                    <p>Artisanal Ice Cream</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index-new.html#home">Home</a></li>
+                        <li><a href="index-new.html#about">About Us</a></li>
+                        <li><a href="index-new.html#flavors">Flavors</a></li>
+                        <li><a href="menu-new.html">Full Menu</a></li>
+                        <li><a href="index-new.html#location">Location</a></li>
+                        <li><a href="index-new.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 320 Avenue I, Redondo Beach, CA 90277</p>
+                    <p><i class="fas fa-phone"></i> (310) 555-1234</p>
+                    <p><i class="fas fa-envelope"></i> hello@handandspoon.com</p>
+                </div>
+                <div class="footer-hours">
+                    <h4>Hours</h4>
+                    <p>Monday - Thursday: 12PM - 9PM</p>
+                    <p>Friday - Sunday: 11AM - 10PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hand & Spoon Ice Cream. All Rights Reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-yelp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/script-professional.js"></script>
+    <script>
+        // Menu filtering functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            // Filter menu items based on category
+            function filterMenu(category) {
+                menuItems.forEach(item => {
+                    if (category === 'all') {
+                        item.style.display = 'block';
+                    } else {
+                        const categories = item.dataset.categories.split(',');
+                        if (categories.includes(category)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }
+                });
+            }
+            
+            // Add click event to category buttons
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Filter menu items
+                    const category = button.dataset.category;
+                    filterMenu(category);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

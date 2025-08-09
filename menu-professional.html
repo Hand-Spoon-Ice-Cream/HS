@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hand & Spoon Ice Cream - Explore our delicious menu of artisanal ice cream flavors">
+    <title>Menu | Hand & Spoon Ice Cream</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSGCZSPPMZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GSGCZSPPMZ');
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles-professional.css">
+    <style>
+        /* Enhanced Menu Page Styles */
+        .menu-hero {
+            height: 50vh;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%),
+                        url('images/background.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-white);
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        .menu-hero-content {
+            max-width: 600px;
+            padding: 0 var(--spacing-lg);
+        }
+        
+        .menu-hero h1 {
+            font-size: var(--font-display);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-white);
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .menu-hero p {
+            font-size: var(--font-xl);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0;
+        }
+        
+        /* Menu Categories */
+        .menu-categories {
+            background-color: var(--bg-secondary);
+            padding: var(--spacing-xl) 0;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            border-bottom: 1px solid var(--accent-dark);
+        }
+        
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border: 2px solid var(--accent-dark);
+            background: var(--bg-primary);
+            color: var(--text-medium);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-weight: 500;
+            font-size: var(--font-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .category-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--text-white);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Search Bar */
+        .menu-search {
+            background-color: var(--bg-primary);
+            padding: var(--spacing-xl) 0;
+            border-bottom: 1px solid var(--accent-dark);
+        }
+        
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-lg);
+            padding-left: 50px;
+            border: 2px solid var(--accent-dark);
+            border-radius: var(--radius-md);
+            font-size: var(--font-md);
+            background: var(--bg-secondary);
+            transition: border-color var(--transition-normal);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: var(--font-lg);
+        }
+        
+        /* Menu Grid */
+        .menu-section {
+            padding: var(--spacing-xxxl) 0;
+            background-color: var(--bg-primary);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: var(--spacing-xxl);
+            margin-top: var(--spacing-xxl);
+            padding: 0 var(--spacing-md);
+        }
+        
+        .menu-item {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            border: 1px solid var(--accent-dark);
+            position: relative;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .menu-item-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.05);
+        }
+        
+        .image-placeholder {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-light), var(--bg-secondary));
+            color: var(--text-light);
+            text-align: center;
+        }
+        
+        .image-placeholder i {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary);
+        }
+        
+        .image-placeholder span {
+            font-size: var(--font-sm);
+            font-weight: 500;
+        }
+        
+        .menu-item-content {
+            padding: var(--spacing-xl);
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .menu-item h3 {
+            font-size: var(--font-xl);
+            color: var(--text-dark);
+            margin-bottom: var(--spacing-xs);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .menu-item-description {
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--font-sm);
+        }
+        
+        .menu-item-tags {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .menu-tag {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .menu-tag.bestseller {
+            background-color: var(--primary);
+            color: var(--text-white);
+        }
+        
+        .menu-tag.new {
+            background-color: var(--secondary);
+            color: var(--text-white);
+        }
+        
+        .menu-tag.seasonal {
+            background-color: var(--accent1);
+            color: var(--text-dark);
+        }
+        
+        .menu-tag.signature {
+            background-color: var(--accent2);
+            color: var(--text-white);
+        }
+        
+        /* Pricing */
+        .menu-pricing {
+            background-color: var(--bg-secondary);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-sm);
+            margin-top: var(--spacing-md);
+        }
+        
+        .pricing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .pricing-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .size-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .size-price {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: var(--font-lg);
+        }
+        
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: var(--spacing-xxxl) 0;
+            color: var(--text-light);
+        }
+        
+        .no-results i {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-lg);
+            color: var(--accent-dark);
+        }
+        
+        .no-results h3 {
+            color: var(--text-medium);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-hero {
+                height: 40vh;
+                margin-top: 70px;
+            }
+            
+            .menu-hero h1 {
+                font-size: var(--font-xxxl);
+            }
+            
+            .category-filters {
+                gap: var(--spacing-sm);
+            }
+            
+            .category-btn {
+                padding: var(--spacing-xs) var(--spacing-md);
+                font-size: var(--font-xs);
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .menu-categories {
+                top: 70px;
+            }
+        }
+        
+        /* Animation for filtered items */
+        .menu-item.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+        
+        .menu-item.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Cool New Features Styles */
+        
+        /* Flavor Rating System */
+        .flavor-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .rating-star {
+            color: var(--accent-dark);
+            cursor: pointer;
+            transition: color var(--transition-fast);
+            font-size: var(--font-sm);
+        }
+        
+        .rating-star:hover,
+        .rating-star.active {
+            color: var(--accent1);
+        }
+        
+        .rating-count {
+            font-size: var(--font-xs);
+            color: var(--text-light);
+            margin-left: var(--spacing-xs);
+        }
+        
+        /* Favorite Button */
+        .favorite-btn {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: var(--radius-round);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            backdrop-filter: blur(10px);
+        }
+        
+        .favorite-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.1);
+        }
+        
+        .favorite-btn.favorited {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .favorite-btn i {
+            font-size: var(--font-md);
+        }
+        
+        /* Seasonal Indicator */
+        .seasonal-indicator {
+            position: absolute;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            background: linear-gradient(135deg, var(--accent1), var(--accent3));
+            color: white;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Flavor Details Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform var(--transition-normal);
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--accent-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: var(--font-xl);
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color var(--transition-fast);
+        }
+        
+        .modal-close:hover {
+            color: var(--text-dark);
+        }
+        
+        .modal-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .nutrition-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .nutrition-item {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+        
+        .nutrition-value {
+            font-size: var(--font-xl);
+            font-weight: 600;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .nutrition-label {
+            font-size: var(--font-xs);
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Flavor of the Day Banner */
+        .flavor-of-day {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flavor-of-day::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(-50px); }
+            100% { transform: translateX(50px); }
+        }
+        
+        .flavor-of-day-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .flavor-of-day h3 {
+            font-size: var(--font-xxl);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .flavor-of-day p {
+            font-size: var(--font-lg);
+            opacity: 0.9;
+        }
+        
+        /* Action Buttons */
+        .menu-item-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--accent-dark);
+            background: var(--bg-primary);
+            color: var(--text-medium);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: var(--font-xs);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+        
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+        
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .action-btn.primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a href="index-new.html" class="logo">
+                    <img src="images/logo.jpg" alt="Hand & Spoon Logo" class="logo-img">
+                    <span>Hand & Spoon</span>
+                </a>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index-new.html#home" class="nav-link">Home</a></li>
+                    <li><a href="index-new.html#about" class="nav-link">About</a></li>
+                    <li><a href="index-new.html#flavors" class="nav-link">Flavors</a></li>
+                    <li><a href="menu-professional.html" class="nav-link active">Full Menu</a></li>
+                    <li><a href="index-new.html#location" class="nav-link">Visit Us</a></li>
+                    <li><a href="index-new.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="menu-hero">
+        <div class="menu-hero-content">
+            <h1>Our Menu</h1>
+            <p>Discover our handcrafted artisanal ice cream flavors</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="menu-search">
+        <div class="container">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="menuSearch" placeholder="Search for flavors...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavor of the Day -->
+    <section class="flavor-of-day">
+        <div class="container">
+            <div class="flavor-of-day-content">
+                <h3>🍦 Today's Special Flavor 🍦</h3>
+                <p id="flavorOfDay">Salted Caramel Pretzel - Limited time only!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="menu-categories">
+        <div class="container">
+            <div class="category-filters">
+                <button class="category-btn active" data-category="all">All Flavors</button>
+                <button class="category-btn" data-category="classic">Classic</button>
+                <button class="category-btn" data-category="chocolate">Chocolate</button>
+                <button class="category-btn" data-category="fruit">Fruit</button>
+                <button class="category-btn" data-category="specialty">Specialty</button>
+                <button class="category-btn" data-category="seasonal">Seasonal</button>
+                <button class="category-btn" data-category="favorites">❤️ Favorites</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Items -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="menu-grid" id="menuGrid">
+                <!-- Classic Flavors -->
+                <div class="menu-item" data-category="classic" data-name="vanilla bean" data-rating="4.8" data-reviews="127">
+                    <div class="menu-item-image">
+                        <img src="images/vanilla.jpg" alt="Vanilla Bean" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=&quot;image-placeholder&quot;><i class=&quot;fas fa-ice-cream&quot;></i><span>Image Coming Soon</span></div>'">
+                        <button class="favorite-btn" data-flavor="vanilla-bean">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Vanilla Bean</h3>
+                        </div>
+                        <p class="menu-item-description">Rich and creamy vanilla ice cream made with real Madagascar vanilla beans for an authentic, luxurious flavor.</p>
+                        
+                        <div class="flavor-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star active"></i>
+                            </div>
+                            <span class="rating-count">(127 reviews)</span>
+                        </div>
+                        
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                        
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.50</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.50</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$12.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-actions">
+                            <button class="action-btn" onclick="showNutritionInfo('vanilla-bean')">
+                                <i class="fas fa-info-circle"></i> Nutrition
+                            </button>
+                            <button class="action-btn" onclick="shareFlavor('vanilla-bean')">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                            <button class="action-btn primary" onclick="addToBuilder('vanilla-bean')">
+                                <i class="fas fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="classic" data-name="strawberry" data-rating="4.6" data-reviews="89" data-seasonal="true">
+                    <div class="menu-item-image">
+                        <img src="images/strawberry.jpg" alt="Strawberry">
+                        <div class="seasonal-indicator">🍓 Seasonal</div>
+                        <button class="favorite-btn" data-flavor="strawberry">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Strawberry</h3>
+                        </div>
+                        <p class="menu-item-description">Fresh strawberry ice cream made with locally sourced berries, delivering a bright and refreshing taste.</p>
+                        
+                        <div class="flavor-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star active"></i>
+                                <i class="fas fa-star rating-star"></i>
+                            </div>
+                            <span class="rating-count">(89 reviews)</span>
+                        </div>
+                        
+                        <div class="menu-item-tags">
+                            <span class="menu-tag seasonal">Seasonal</span>
+                        </div>
+                        
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.50</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.50</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$12.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item-actions">
+                            <button class="action-btn" onclick="showNutritionInfo('strawberry')">
+                                <i class="fas fa-info-circle"></i> Nutrition
+                            </button>
+                            <button class="action-btn" onclick="shareFlavor('strawberry')">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                            <button class="action-btn primary" onclick="addToBuilder('strawberry')">
+                                <i class="fas fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chocolate Flavors -->
+                <div class="menu-item" data-category="chocolate" data-name="chocolate">
+                    <div class="menu-item-image">
+                        <img src="images/chocolate.jpg" alt="Rich Chocolate">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Rich Chocolate</h3>
+                        </div>
+                        <p class="menu-item-description">Decadent chocolate ice cream made with premium Belgian cocoa for the ultimate chocolate experience.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.50</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.50</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$12.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="chocolate" data-name="mint chocolate chip">
+                    <div class="menu-item-image">
+                        <img src="images/mint.jpg" alt="Mint Chocolate Chip">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Mint Chocolate Chip</h3>
+                        </div>
+                        <p class="menu-item-description">Refreshing mint ice cream with premium dark chocolate chips for the perfect balance of cool and rich.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag signature">Signature</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$12.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="chocolate" data-name="chocolate chip cookie dough">
+                    <div class="menu-item-image">
+                        <img src="images/cookiedough.jpg" alt="Chocolate Chip Cookie Dough">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Chocolate Chip Cookie Dough</h3>
+                        </div>
+                        <p class="menu-item-description">Vanilla ice cream loaded with chunks of our homemade chocolate chip cookie dough.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$5.00</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$8.00</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$13.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coffee Flavors -->
+                <div class="menu-item" data-category="specialty" data-name="kona coffee">
+                    <div class="menu-item-image">
+                        <img src="images/coffee.jpg" alt="Kona Coffee">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Kona Coffee</h3>
+                        </div>
+                        <p class="menu-item-description">Rich coffee ice cream made with authentic Hawaiian Kona beans for a smooth, aromatic experience.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag signature">Signature</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$5.25</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$8.25</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$13.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialty Flavors -->
+                <div class="menu-item" data-category="specialty" data-name="salted caramel">
+                    <div class="menu-item-image">
+                        <img src="images/caramel.jpg" alt="Salted Caramel">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Salted Caramel</h3>
+                        </div>
+                        <p class="menu-item-description">Creamy caramel ice cream with a hint of sea salt and ribbons of homemade caramel sauce.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag bestseller">Bestseller</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$12.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="specialty" data-name="peanut butter smores">
+                    <div class="menu-item-image">
+                        <img src="images/pbsmores.jpg" alt="Peanut Butter S'mores">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Peanut Butter S'mores</h3>
+                        </div>
+                        <p class="menu-item-description">Peanut butter ice cream with marshmallow swirl, chocolate chunks, and graham cracker pieces.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag new">New</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$5.00</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$8.00</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$13.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="specialty" data-name="rocky road">
+                    <div class="menu-item-image">
+                        <img src="images/rocky.jpg" alt="Rocky Road">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Rocky Road</h3>
+                        </div>
+                        <p class="menu-item-description">Chocolate ice cream loaded with marshmallows, almonds, and chocolate chunks for a textural adventure.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag signature">Signature</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$5.00</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$8.00</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$13.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fruit Flavors -->
+                <div class="menu-item" data-category="fruit" data-name="mango sorbet">
+                    <div class="menu-item-image">
+                        <img src="images/mango.jpg" alt="Mango Sorbet" onerror="this.src='images/background.jpg'">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Mango Sorbet</h3>
+                        </div>
+                        <p class="menu-item-description">Refreshing dairy-free sorbet made with ripe mangoes for a tropical, light dessert experience.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag seasonal">Seasonal</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.25</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.25</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$11.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seasonal Flavors -->
+                <div class="menu-item" data-category="seasonal" data-name="pumpkin spice">
+                    <div class="menu-item-image">
+                        <img src="images/pumpkin.jpg" alt="Pumpkin Spice" onerror="this.src='images/background.jpg'">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Pumpkin Spice</h3>
+                        </div>
+                        <p class="menu-item-description">Seasonal favorite with real pumpkin and warm spices including cinnamon, nutmeg, and clove.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag seasonal">Seasonal</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$12.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="seasonal" data-name="gingerbread">
+                    <div class="menu-item-image">
+                        <img src="images/gingerbread.jpg" alt="Gingerbread">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3>Gingerbread</h3>
+                        </div>
+                        <p class="menu-item-description">Holiday-inspired ice cream with gingerbread cookie pieces and warm winter spices.</p>
+                        <div class="menu-item-tags">
+                            <span class="menu-tag seasonal">Seasonal</span>
+                        </div>
+                        <div class="menu-pricing">
+                            <div class="pricing-row">
+                                <span class="size-name">Single Scoop</span>
+                                <span class="size-price">$4.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Double Scoop</span>
+                                <span class="size-price">$7.75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span class="size-name">Pint</span>
+                                <span class="size-price">$12.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No flavors found</h3>
+                <p>Try adjusting your search or browse our categories above.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition Info Modal -->
+    <div class="modal-overlay" id="nutritionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalFlavorName">Flavor Nutrition</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="nutrition-info" id="nutritionInfo">
+                    <!-- Nutrition data will be populated here -->
+                </div>
+                <div style="margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 1px solid var(--accent-dark);">
+                    <h4>Ingredients</h4>
+                    <p id="ingredientsList" style="margin-top: var(--spacing-sm); color: var(--text-medium); line-height: 1.6;"></p>
+                </div>
+                <div style="margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 1px solid var(--accent-dark);">
+                    <h4>Allergen Information</h4>
+                    <p id="allergenInfo" style="margin-top: var(--spacing-sm); color: var(--text-medium); line-height: 1.6;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.jpg" alt="Hand & Spoon Logo" style="width: 60px; height: 60px; border-radius: 50%; margin-bottom: 1rem;">
+                        <h4>Hand & Spoon</h4>
+                        <p>Artisanal Ice Cream</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index-new.html#home">Home</a></li>
+                        <li><a href="index-new.html#about">About Us</a></li>
+                        <li><a href="index-new.html#flavors">Flavors</a></li>
+                        <li><a href="menu-professional.html">Full Menu</a></li>
+                        <li><a href="index-new.html#location">Location</a></li>
+                        <li><a href="index-new.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 320 Avenue I, Redondo Beach, CA 90277</p>
+                    <p><i class="fas fa-phone"></i> (310) 555-1234</p>
+                    <p><i class="fas fa-envelope"></i> hello@handandspoon.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <p>Monday - Thursday: 12PM - 9PM</p>
+                    <p>Friday - Sunday: 11AM - 10PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Hand & Spoon Ice Cream. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/script-professional.js"></script>
+    <script>
+        // Enhanced Menu functionality with cool features
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const searchInput = document.getElementById('menuSearch');
+            const noResults = document.getElementById('noResults');
+            
+            // Initialize favorites from localStorage
+            initializeFavorites();
+            
+            // Initialize flavor of the day rotation
+            initializeFlavorOfDay();
+            
+            // Category filtering
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const category = button.dataset.category;
+                    filterItems(category, searchInput.value);
+                });
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', (e) => {
+                const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+                filterItems(activeCategory, e.target.value);
+            });
+            
+            // Favorite button functionality
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFavorite(btn);
+                });
+            });
+            
+            // Filter function
+            function filterItems(category, searchTerm) {
+                let visibleCount = 0;
+                
+                menuItems.forEach(item => {
+                    const itemCategory = item.dataset.category;
+                    const itemName = item.dataset.name.toLowerCase();
+                    const itemText = item.textContent.toLowerCase();
+                    const isFavorited = getFavorites().includes(item.querySelector('.favorite-btn').dataset.flavor);
+                    
+                    let matchesCategory;
+                    if (category === 'favorites') {
+                        matchesCategory = isFavorited;
+                    } else {
+                        matchesCategory = category === 'all' || itemCategory === category;
+                    }
+                    
+                    const matchesSearch = searchTerm === '' || 
+                                        itemName.includes(searchTerm.toLowerCase()) ||
+                                        itemText.includes(searchTerm.toLowerCase());
+                    
+                    if (matchesCategory && matchesSearch) {
+                        item.classList.remove('hidden');
+                        item.classList.add('visible');
+                        visibleCount++;
+                    } else {
+                        item.classList.add('hidden');
+                        item.classList.remove('visible');
+                    }
+                });
+                
+                // Show/hide no results message
+                if (visibleCount === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            }
+            
+            // Initialize with all items visible
+            filterItems('all', '');
+        });
+        
+        // Favorites System
+        function getFavorites() {
+            return JSON.parse(localStorage.getItem('iceCreamFavorites') || '[]');
+        }
+        
+        function saveFavorites(favorites) {
+            localStorage.setItem('iceCreamFavorites', JSON.stringify(favorites));
+        }
+        
+        function toggleFavorite(btn) {
+            const flavor = btn.dataset.flavor;
+            const favorites = getFavorites();
+            const icon = btn.querySelector('i');
+            
+            if (favorites.includes(flavor)) {
+                // Remove from favorites
+                const index = favorites.indexOf(flavor);
+                favorites.splice(index, 1);
+                icon.className = 'far fa-heart';
+                btn.classList.remove('favorited');
+            } else {
+                // Add to favorites
+                favorites.push(flavor);
+                icon.className = 'fas fa-heart';
+                btn.classList.add('favorited');
+            }
+            
+            saveFavorites(favorites);
+        }
+        
+        function initializeFavorites() {
+            const favorites = getFavorites();
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                const flavor = btn.dataset.flavor;
+                if (favorites.includes(flavor)) {
+                    btn.querySelector('i').className = 'fas fa-heart';
+                    btn.classList.add('favorited');
+                }
+            });
+        }
+        
+        // Flavor of the Day System
+        function initializeFlavorOfDay() {
+            const flavors = [
+                "Salted Caramel Pretzel - Limited time only!",
+                "Lavender Honey - Today's artisan special!",
+                "Brown Butter Pecan - Chef's recommendation!",
+                "Matcha White Chocolate - Asian fusion delight!",
+                "Bourbon Vanilla - Premium aged flavor!",
+                "Rose Petal - Floral elegance in every scoop!",
+                "Espresso Chip - Coffee lover's dream!"
+            ];
+            
+            const today = new Date().getDay();
+            const flavorElement = document.getElementById('flavorOfDay');
+            if (flavorElement) {
+                flavorElement.textContent = flavors[today];
+            }
+        }
+        
+        // Nutrition Information System
+        const nutritionData = {
+            'vanilla-bean': {
+                name: 'Vanilla Bean',
+                calories: 250,
+                fat: '14g',
+                saturatedFat: '9g',
+                cholesterol: '65mg',
+                sodium: '85mg',
+                carbs: '28g',
+                sugar: '26g',
+                protein: '4g',
+                ingredients: 'Cream, milk, sugar, egg yolks, Madagascar vanilla beans, natural vanilla extract',
+                allergens: 'Contains: Milk, Eggs. May contain traces of nuts.'
+            },
+            'strawberry': {
+                name: 'Strawberry',
+                calories: 230,
+                fat: '12g',
+                saturatedFat: '8g',
+                cholesterol: '55mg',
+                sodium: '75mg',
+                carbs: '30g',
+                sugar: '28g',
+                protein: '3g',
+                ingredients: 'Cream, milk, sugar, fresh strawberries, strawberry puree, egg yolks, natural flavoring',
+                allergens: 'Contains: Milk, Eggs. May contain traces of nuts.'
+            }
+        };
+        
+        function showNutritionInfo(flavorId) {
+            const modal = document.getElementById('nutritionModal');
+            const data = nutritionData[flavorId];
+            
+            if (!data) {
+                alert('Nutrition information coming soon for this flavor!');
+                return;
+            }
+            
+            document.getElementById('modalFlavorName').textContent = data.name + ' - Nutrition Facts';
+            
+            const nutritionInfo = document.getElementById('nutritionInfo');
+            nutritionInfo.innerHTML = `
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.calories}</span>
+                    <span class="nutrition-label">Calories</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.fat}</span>
+                    <span class="nutrition-label">Total Fat</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.saturatedFat}</span>
+                    <span class="nutrition-label">Sat. Fat</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.cholesterol}</span>
+                    <span class="nutrition-label">Cholesterol</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.sodium}</span>
+                    <span class="nutrition-label">Sodium</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.carbs}</span>
+                    <span class="nutrition-label">Carbs</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.sugar}</span>
+                    <span class="nutrition-label">Sugar</span>
+                </div>
+                <div class="nutrition-item">
+                    <span class="nutrition-value">${data.protein}</span>
+                    <span class="nutrition-label">Protein</span>
+                </div>
+            `;
+            
+            document.getElementById('ingredientsList').textContent = data.ingredients;
+            document.getElementById('allergenInfo').textContent = data.allergens;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('nutritionModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Social Sharing
+        function shareFlavor(flavorId) {
+            const flavorName = nutritionData[flavorId]?.name || flavorId.replace('-', ' ');
+            const url = window.location.href;
+            const text = `Check out this amazing ${flavorName} ice cream from Hand & Spoon! 🍦`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: `Hand & Spoon - ${flavorName}`,
+                    text: text,
+                    url: url
+                });
+            } else {
+                // Fallback to copying to clipboard
+                navigator.clipboard.writeText(`${text} ${url}`).then(() => {
+                    alert('Flavor link copied to clipboard! Share it with your friends! 🍦');
+                });
+            }
+        }
+        
+        // Ice Cream Builder (placeholder for future enhancement)
+        function addToBuilder(flavorId) {
+            const flavorName = nutritionData[flavorId]?.name || flavorId.replace('-', ' ');
+            
+            // Get or create order from localStorage
+            let order = JSON.parse(localStorage.getItem('iceCreamOrder') || '[]');
+            
+            // Add flavor to order
+            order.push({
+                flavor: flavorName,
+                size: 'single', // default
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem('iceCreamOrder', JSON.stringify(order));
+            
+            // Show confirmation
+            const btn = event.target.closest('.action-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+            btn.style.background = 'var(--success)';
+            btn.style.borderColor = 'var(--success)';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+                btn.style.borderColor = '';
+            }, 2000);
+        }
+        
+        // Close modal when clicking outside
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('nutritionModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Keyboard navigation for modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
